@@ -1,0 +1,86 @@
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	align-items: center;
+}
+
+h1 { margin: 25px 0 8px; }
+
+#selected {
+	color: #545454;
+	margin: 10px;
+	min-height: 20px;
+}
+
+#map-container {
+	width: 96%;
+	max-width: 1400px;
+}
+
+#map {
+	width: 100%;
+	height: auto;
+	display: block;
+	cursor: grab;
+}
+
+#map:active { cursor: grabbing; }
+
+.country-visual {
+	fill: #34495e;
+	stroke: #101820;
+	stroke-width: 0.6px;
+	pointer-events: none;
+	transition: fill 0.12s;
+}
+
+.country-visual.hovered {
+	fill: #f39c12;
+	stroke: #8d3303;
+}
+
+.country-visual.selected {
+	fill: #e67e22;
+}
+
+/* Invisible country click targets */
+.country-hit {
+	fill: transparent;
+	stroke: transparent;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+	vector-effect: non-scaling-stroke;
+	pointer-events: all;
+	cursor: pointer;
+}
+
+#tooltip {
+	position: fixed;
+	display: none;
+	z-index: 10;
+	background: #222;
+	color: white;
+	padding: 8px 12px;
+	border-radius: 5px;
+	font-size: 14px;
+	pointer-events: none;
+}
+
+.header {
+	display: flex;
+	justify-content: center;
+}
+
+button {
+	background: #34495e;
+	color: white;
+	border: none;
+	padding: 10px 18px;
+	margin: 8px;
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+button:hover { background: #e67e22; }

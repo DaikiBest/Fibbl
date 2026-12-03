@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "ssim.js": "^3.5.0",
+    "world-countries": "^5.1.0"
+  }
+}

@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="css/index.css">
+		<link rel="stylesheet" href="css/flibbl.css">
+		<title>Flibbl</title>
+	</head>
+
+	<body>
+
+		<header class="site-header">
+			<div class="header-title">
+				<h1>Flibbl</h1>
+				<div id="selected">Loading map...</div>
+		
+				<div class="buttons">
+					<button onclick="drawFlag()" id="draw">Draw Flag</button>
+					<button id="reset">Reset Map</button>
+				</div>
+			</div>
+
+			<a class="head-adj-button" href="flagglebbl.html?random=daily">Play Flagglebbl</a>
+		</header>
+	
+		<div id="map-container">
+			<svg id="map" viewBox="0 0 1200 550"></svg>
+		</div>
+
+		<div id="tooltip"></div>
+		<div id="error"></div>
+
+		<script src="script/altCountryNamesMap.js"></script>
+		<script src="script/interactiveMap.js"></script>
+		<script src="script/index.js"></script>
+
+	</body>
+</html>
