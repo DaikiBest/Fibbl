@@ -1,5 +1,14 @@
 const params = new URLSearchParams(window.location.search);
 const randomSetting = params.get("random");
+const modeSetting = params.get("mode");
+
+if (modeSetting === "easy") {
+	document.getElementById("matchOverlay").hidden = false;
+	document.getElementById("toggleMatch").disabled = false;
+} else {
+	document.getElementById("matchOverlay").hidden = true;
+	document.getElementById("toggleMatch").disabled = true;
+}
 
 const controls = document.getElementById("controls");
 
@@ -129,11 +138,11 @@ const setWrongAttempt = (score, guess) => setAttempt(score, guess, "red", (i, le
 const setCorrectAttempt = (score, guess) => setAttempt(score, guess, "green", () => true);
 
 function dailyFlag() {
-	window.location.href = "flagglebbl.html?random=daily";
+	window.location.href = "flagglebbl.html?random=daily&mode=" + (modeSetting || "hard");
 }
 
 function newFlag() {
-	window.location.href = "flagglebbl.html?random=random";
+	window.location.href = "flagglebbl.html?random=random&mode=" + (modeSetting || "hard");
 }
 
 function showFireworks() {

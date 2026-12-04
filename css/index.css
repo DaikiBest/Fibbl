@@ -83,4 +83,19 @@ button {
 	cursor: pointer;
 }
 
+#closeBtn {
+	float: right;
+}
+
+dialog p {
+	width: 400px;
+    word-wrap: break-word;
+}
+
+dialog span {
+	display: list-item;
+	list-style-type: disc;
+	margin-left: 20px;
+}
+
 button:hover { background: #e67e22; }

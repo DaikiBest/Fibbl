@@ -22,7 +22,26 @@
 				</div>
 			</div>
 
-			<a class="head-adj-button" href="./flagglebbl.html?random=daily">Play Flagglebbl</a>
+			<!-- <a class="head-adj-button" href="./flagglebbl.html?random=daily">Play Flagglebbl</a> -->
+			<a id="flagglebblBtn" class="head-adj-button">Play Flagglebbl</a>
+
+			<dialog id="myPopup">
+				<h2>Play Flagglebbl</h2>
+				<p>Guess the flag by drawing it! You get 6 attempts.<br><br>
+
+					<strong>Easy</strong>: Match Overlay and Similarity Score are available.<br>
+					<strong>Hard</strong>: Only Similarity Score is available.<br><br>
+
+					<strong>Match Overlay</strong>: Shows where your drawing overlaps with the flag.<br>
+					<strong>Similarity Score</strong>: Score your drawing on the flag.
+					<span>Color score on the accuracy of your colors.</span>
+					<span>Pixel score on the general accuracy of your drawing.</span>
+					Partial points for similar colors.<br>
+				</p>
+				<button id="easyBtn">Easy</button>
+				<button id="hardBtn">Hard</button>
+				<button id="closeBtn">Close</button>
+			</dialog>
 		</header>
 	
 		<div id="map-container">
