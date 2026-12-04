@@ -33,8 +33,9 @@
 				<label for="brushSize">Brush Size: <span id="sizeLabel">20</span>px</label>
 				<input type="range" id="brushSize" min="2" max="100" value="20">
 				<button onclick="resetCanvas()">Clear Canvas</button>
-				<legend>
-					<button onclick="toggleFlag()">Toggle Flag</button>
+				<legend class="toggles-container">
+					<button class="toggle-button" id="toggleFlag" onclick="toggleFlag()" disabled>Toggle Flag</button>
+					<button class="toggle-button" id="toggleMatch" onclick="toggleMatch()" disabled>Toggle Overlay</button>
 				</legend>
 				<button onclick="scoreDrawing()">Score Drawing</button>
 			</fieldset>
@@ -42,8 +43,9 @@
 			<br>
 		
 			<div class="canvas-container" id="canvasContainer">
+				<canvas class="helperCanvas" id="matchOverlay" hidden></canvas>
 				<canvas id="paintCanvas"></canvas>
-				<canvas id="cursorCanvas"></canvas>
+				<canvas class="helperCanvas" id="cursorCanvas"></canvas>
 			</div>
 		</div>
 

@@ -23,6 +23,10 @@ function scorePixels() {
 	const imageData = paintCtx.getImageData(0, 0, paintCanvas.width, paintCanvas.height);
 	const data = imageData.data;
 
+
+	updateMatchOverlay(data, flagData.data)
+
+
 	let totalScore = 0;
 	let count = 0;
 	for (let i = 0; i < data.length; i += 4 * PIXEL_STEP) {
@@ -39,6 +43,36 @@ function scorePixels() {
 	const scorePercent = totalScore / maxPixelScore;
 	return scorePercent;
 }
+
+function updateMatchOverlay(data1, data2) {
+	const imageData = matchCtx.getImageData(0, 0, matchCanvas.width, matchCanvas.height);
+	const matchData = imageData.data;
+	
+	updateMatchData(data1, data2, matchData);
+	savedMatch = imageData;
+	toggleMatch();
+}
+
+function updateMatchData(data1, data2, matchData) {
+	for (let i = 0; i < data1.length; i += 4) {
+		const matchRed = data1[i] === data2[i];
+		const matchGreen = data1[i + 2] === data2[i + 2];
+		const matchBlue = data1[i + 3] === data2[i + 3];
+
+		if (matchRed && matchGreen && matchBlue) {
+			matchData[i] = 0;
+			matchData[i + 1] = 255;
+			matchData[i + 2] = 0;
+			matchData[i + 3] = 128;
+		} else {
+			matchData[i + 3] = 0;
+		}
+	}
+}
+
+
+
+
 
 function getPixelScore(drawRgb, i) {
 	const initY = Math.floor(i / (paintCanvas.width * 4));

@@ -84,12 +84,33 @@ canvas {
 	top: 0;
 	left: 0;
 }
-#cursorCanvas {
+.helperCanvas {
 	pointer-events: none; 
+}
+#matchOverlay {
+	z-index: 999;
+}
+
+.toggles-container {
+	display: grid;
+	align-items: center;
+	padding: 10px;
+}
+.toggle-button {
+	/* padding: 10px; */
+}
+
+.controls button {
+	/* padding-left: 50%;
+	padding-right: 50%; */
+}
+.tool {
+	width: 100%;
 }
 
 .controls { 
 	display: flex;
+	align-items: center;
 	flex-direction: column;
 	gap: 12px;
 }
@@ -119,6 +140,7 @@ li {
 }
 
 #color-list {
+	margin-top: 0;
 	margin-bottom: 0;
 }
 

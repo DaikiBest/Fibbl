@@ -35,11 +35,17 @@ function configureAttempts() {
 	const swatches = document.querySelectorAll("ul#attempts .swatch");
 	swatches.forEach((swatch) => {
 		swatch.addEventListener("click", function() {
+			// Initialize drawing memory, if not yet.
 			if (savedDrawing === null)
 				savedDrawing = paintCtx.getImageData(0, 0, paintCanvas.width, paintCanvas.height);
 
 			if (window.getComputedStyle(this).backgroundColor !== 'rgb(255, 255, 255)') {
-				paintCtx.putImageData(this._savedImageData, 0, 0);
+				paintCtx.putImageData(this._savedDrawingData, 0, 0);
+				const matchOverlayOn = savedMatch === null;
+				savedMatch = this._savedMatchData;
+				if (matchOverlayOn)
+					toggleMatch();
+
 				input.placeholder = this.dataset.countryGuess;
 				displayScore(this.dataset.colorScore, this.dataset.pixelScore);
 
@@ -57,7 +63,9 @@ function configureAttempts() {
 
 function storeAttemptData(swatch, score, guess) {
 	const drawing = paintCtx.getImageData(0, 0, paintCanvas.width, paintCanvas.height);
-	swatch._savedImageData = drawing;
+	const matchOverlay = matchCtx.getImageData(0, 0, matchCanvas.width, matchCanvas.height);
+	swatch._savedDrawingData = drawing;
+	swatch._savedMatchData = matchOverlay;
 	swatch.dataset.countryGuess = guess;
 	swatch.dataset.colorScore = score.colorScore;
 	swatch.dataset.pixelScore = score.pixelScore;
@@ -70,6 +78,7 @@ form.addEventListener("submit", function (event) {
 	// Prevent page from reloading
 	event.preventDefault();
 	const score = scoreDrawing();
+	savedDrawing = paintCtx.getImageData(0, 0, paintCanvas.width, paintCanvas.height);
 
 	if (isCorrectGuess(input.value)) {
 		setCorrectAttempt(score, input.value);
@@ -78,6 +87,7 @@ form.addEventListener("submit", function (event) {
 	} else {
 		setWrongAttempt(score, input.value);
 		input.value = "";
+		savedDrawing = null;
 	}
 });
 
@@ -104,8 +114,11 @@ function setAttempt(score, guess, swatchColor, isGameEnded) {
 			storeAttemptData(swatch, score, guess);
 			swatch.style.backgroundColor = swatchColor;
 
-			if (isGameEnded(index, ul.length))
-				endGame();
+			if (isGameEnded(index, ul.length)) {
+				endGame()
+			} else {
+				input.placeholder = "Enter country name...";
+			}
 
 			return;
 		}
@@ -131,7 +144,11 @@ function showFireworks() {
 }
 
 function endGame() {
+	// STYUPID CODE
 	toggleFlag();
+	toggleFlag();
+	toggleMatch();
+
 	input.placeholder = flag;
 	input.disabled = true;
 	document.getElementById("submitButton").disabled = true;

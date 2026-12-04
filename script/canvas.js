@@ -11,7 +11,11 @@ paintCtx.imageSmoothingQuality = 'high';
 const cursorCanvas = document.getElementById("cursorCanvas");
 const cursorCtx = cursorCanvas.getContext("2d");
 
+const matchCanvas = document.getElementById("matchOverlay");
+const matchCtx = matchCanvas.getContext("2d");
+
 let savedDrawing = null;
+let savedMatch = null;
 const img = new Image();
 
 function loadImage() {
@@ -23,6 +27,8 @@ function loadImage() {
 		paintCanvas.height = height;
 		cursorCanvas.width = width;
 		cursorCanvas.height = height;
+		matchCanvas.width = width;
+		matchCanvas.height = height;
 
 		const colorFreq = getImageColors(img, width, height);
 
@@ -138,11 +144,25 @@ function drawBrushPreview(x, y) {
 	cursorCtx.clearRect(0, 0, cursorCanvas.width, cursorCanvas.height);
 
 	cursorCtx.beginPath();
+
+
 	cursorCtx.arc(x, y, brushSize / 2, 0, Math.PI * 2);
-	cursorCtx.strokeStyle = "rgba(0, 0, 0, 0.7)";
+	cursorCtx.strokeStyle = "black";
+	cursorCtx.lineWidth = 3;
+	cursorCtx.stroke();
+
+	// Inner white outline
+	cursorCtx.strokeStyle = "white";
 	cursorCtx.lineWidth = 1.5;
 	cursorCtx.stroke();
+
+	cursorCtx.stroke();
 }
+
+
+// cursorCtx.arc(x, y, brushSize / 2 + 6, 0, Math.PI * 2);
+// cursorCtx.strokeStyle = "rgba(255, 255, 255, 1)";
+// cursorCtx.lineWidth = 1.5;
 
 
 
@@ -207,6 +227,16 @@ function toggleFlag() {
 		savedDrawing = null;
 	}
 };
+
+function toggleMatch() {
+	if (savedMatch === null) {
+		savedMatch = matchCtx.getImageData(0, 0, matchCanvas.width, matchCanvas.height);
+		matchCtx.clearRect(0, 0, matchCanvas.width, matchCanvas.height);
+	} else {
+		matchCtx.putImageData(savedMatch, 0, 0);
+		savedMatch = null;
+	}
+}
 
 function clearCanvas() {
 	paintCtx.fillStyle = "white";
