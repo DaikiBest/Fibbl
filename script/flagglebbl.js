@@ -7,7 +7,7 @@ let imageSource = null;
 let flag = null;
 
 async function getRandomFlag(randomFn) {
-	const response = await fetch("./countries.json");
+	const response = await fetch("countries.json");
 	const flags = await response.json();
 
 	flagFile = flags[randomFn(flags.length)];
